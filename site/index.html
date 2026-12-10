@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Power Dashboard: live readings from generator and transfer switch controllers</title>
 <meta name="claude:search" content="Coming-soon product website for Power Dashboard, a Windows app for generator technicians. A dark navy and amber landing page with real app screenshots, feature cards, phone viewing and planned remote monitoring, supported controllers, setup steps, a get-notified section and an FAQ. Also called a product homepage or launch page.">
-<meta name="description" content="Power Dashboard is a Windows app for generator techs, coming soon. Connect a laptop to Kohler/Rehlko generator and transfer switch controllers over Modbus and see live readings, alarms, settings, load tests and reports.">
+<meta name="description" content="Power Dashboard is a Windows app for generator techs, with remote monitoring for facility managers coming soon. Connect a laptop to Kohler/Rehlko generator and transfer switch controllers over Modbus and see live readings, alarms, settings, load tests and reports.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect x='8' y='8' width='496' height='496' rx='116' fill='%230F1A2B'/%3E%3Cpath d='M149.9 386.1 A150 150 0 1 1 362.1 386.1' fill='none' stroke='%2326364F' stroke-width='44' stroke-linecap='round'/%3E%3Cpath d='M149.9 386.1 A150 150 0 1 1 385.9 205' fill='none' stroke='%23FFB020' stroke-width='44' stroke-linecap='round'/%3E%3Cline x1='256' y1='280' x2='346' y2='228' stroke='%23FFFFFF' stroke-width='30' stroke-linecap='round'/%3E%3Ccircle cx='256' cy='280' r='30' fill='%23FFFFFF'/%3E%3C/svg%3E">
 <link rel="canonical" href="https://powerdashboard.app/">
 <meta property="og:url" content="https://powerdashboard.app/">
@@ -81,6 +81,7 @@
       Power Dashboard
     </a>
     <nav>
+      <a href="#who">Who it's for</a>
       <a href="#screens">See it work</a>
       <a href="#features">Features</a>
       <a href="#monitoring">Monitoring</a>
@@ -160,6 +161,47 @@
       <div><strong data-count="4">4</strong><span>NFPA 110 load test plans, checked step by step</span></div>
       <div><strong data-count="3" data-suffix=" min">3 min</strong><span>kept and saved for you when a warning or shutdown hits</span></div>
       <div><strong data-count="0">0</strong><span>readings leave your laptop unless you turn on remote viewing</span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .who .card h3{font-size:1.4rem;margin:14px 0 6px}
+  .who .card p{color:#c9d3e0}
+  .who .card a.more{display:inline-block;margin-top:16px;font-weight:600;text-decoration:none}
+</style>
+<section id="who" style="padding:90px 0 10px">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow">Who it's for</span>
+      <h2>One app on site. One view from anywhere.</h2>
+      <p class="dim">Techs use Power Dashboard at the unit. Facility managers and building owners will use it to keep watch between service visits.</p>
+    </div>
+    <div class="mon who">
+      <div class="card now">
+        <span class="badge now">Available at launch</span>
+        <h3>For service techs</h3>
+        <p>Plug in a laptop and get everything the controller knows on one screen, then hand the customer a clean report.</p>
+        <ul>
+          <li>Live readings, alarms by name, settings and event logs</li>
+          <li>NFPA 110 load tests and transfer tests, recorded step by step</li>
+          <li>Snapshots, fault recordings and daily logs for the office</li>
+          <li>Start, stop and settings changes locked behind the master code</li>
+        </ul>
+        <a class="more" href="#features">See the tech features →</a>
+      </div>
+      <div class="card soon">
+        <span class="badge soon">Coming soon</span>
+        <h3>For facility managers and owners</h3>
+        <p>Know how your generators and transfer switches are doing without waiting for the next service call. Your service tech sets it up.</p>
+        <ul>
+          <li>Every site and unit in one list, from your phone or office</li>
+          <li>Alerts when a unit goes into warning or shutdown</li>
+          <li>Readings, alarms and recent events, live</li>
+          <li>View only: nobody can start, stop or change anything from the web</li>
+        </ul>
+        <a class="more" href="#monitoring">How monitoring works →</a>
+      </div>
     </div>
   </div>
 </section>
@@ -368,8 +410,8 @@
         </ul>
       </div>
       <div style="text-align:center">
-        <a class="btn" style="font-size:1.1rem;padding:16px 26px" href="mailto:hello@powerdashboard.app?subject=Notify%20me%20when%20Power%20Dashboard%20is%20available&amp;body=Which%20controllers%20do%20you%20work%20on%3F%0A">Email me at launch</a>
-        <p class="dim" style="font-size:.88rem;margin-top:12px">Opens an email to hello@powerdashboard.app. Tell us which controllers you work on, and we'll email you when it's out. We use your address only for that.</p>
+        <a class="btn" style="font-size:1.1rem;padding:16px 26px" href="mailto:hello@powerdashboard.app?subject=Notify%20me%20when%20Power%20Dashboard%20is%20available&amp;body=Are%20you%20a%20service%20tech%20or%20a%20facility%20manager%2Fowner%3F%0AWhich%20controllers%20or%20equipment%20do%20you%20have%3F%0A">Email me at launch</a>
+        <p class="dim" style="font-size:.88rem;margin-top:12px">Opens an email to hello@powerdashboard.app. Tell us if you're a tech or a facility manager, and we'll email you when it's out. We use your address only for that.</p>
         <p class="dim" style="font-size:.88rem;margin-top:6px">Prefer GitHub? <a href="https://github.com/jobi1221/power-dashboard-releases/issues/new?title=Notify%20me%20when%20Power%20Dashboard%20is%20available&amp;body=Which%20controllers%20do%20you%20work%20on%3F%0A">Ask there instead</a>.</p>
       </div>
     </div>
@@ -395,7 +437,10 @@
       <p>Start, stop, tests and settings changes are locked behind the master code. Without it, the app only reads, apart from fault and horn reset.</p></details>
     <details><summary>Does it send my data anywhere?</summary>
       <p>Not unless you ask it to. Settings, logs, snapshots and reports stay on your computer, and the app only goes online to check for its own updates. Remote monitoring, when it arrives, will be off until you turn it on, and it will send only a view-only summary of the readings to your monitoring account. See the <a href="/privacy">privacy policy</a>.</p></details>
-    <details><summary>How much will it cost?</summary>
+    <details><summary>I manage a building, not a generator. Is this for me?</summary>
+      <p>Yes, soon. Remote monitoring will let facility managers and owners watch their generators and transfer switches from anywhere, set up by their service tech. It's view only, so nothing can be started, stopped or changed from the web. Use <a href="#notify">Get notified</a> and mention you're a facility manager.</p></details>
+    
+<details><summary>How much will it cost?</summary>
       <p>Pricing will be announced at launch. Use <a href="#notify">Get notified</a> and you'll hear first.</p></details>
     <details><summary>Can I use it alongside SiteTech?</summary>
       <p>Yes. Press Disconnect in Power Dashboard to free the USB port or gateway, use SiteTech, then reconnect.</p></details>
