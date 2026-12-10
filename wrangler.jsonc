@@ -1,0 +1,11 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "power-dashboard-releases",
+  "compatibility_date": "2026-12-09",
+  "assets": {
+    "directory": "./site"
+  },
+  // Required by `npx wrangler preview` (preview builds of non-main branches).
+  // Empty because the site has no bindings or variables.
+  "previews": {}
+}
