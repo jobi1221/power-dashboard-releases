@@ -12,7 +12,18 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Power Dashboard: coming soon">
 <meta property="og:description" content="Live readings, alarms, load tests and reports from generator and transfer switch controllers, on your laptop and phone.">
-<meta property="og:image" content="https://powerdashboard.app/img/dash.webp">
+<meta property="og:site_name" content="Power Dashboard">
+<meta property="og:image" content="https://powerdashboard.app/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Power Dashboard showing live generator readings, gauges and an active alarm">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Power Dashboard: coming soon">
+<meta name="twitter:description" content="Live readings, alarms, load tests and reports from generator and transfer switch controllers, on your laptop and phone.">
+<meta name="twitter:image" content="https://powerdashboard.app/img/og.png">
+<meta name="theme-color" content="#0b1320">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <style>
   :root{
     --bg:#0b1320; --bg2:#0f1a2b; --panel:#142235; --line:#22344d; --text:#e9eef5; --dim:#9aa8ba;
@@ -148,7 +159,7 @@
       <div><strong data-count="14">14</strong><span>Kohler/Rehlko generator and transfer switch controllers</span></div>
       <div><strong data-count="4">4</strong><span>NFPA 110 load test plans, checked step by step</span></div>
       <div><strong data-count="3" data-suffix=" min">3 min</strong><span>kept and saved for you when a warning or shutdown hits</span></div>
-      <div><strong data-count="0">0</strong><span>readings sent online. Your data stays on your laptop</span></div>
+      <div><strong data-count="0">0</strong><span>readings leave your laptop unless you turn on remote viewing</span></div>
     </div>
   </div>
 </section>
@@ -357,8 +368,9 @@
         </ul>
       </div>
       <div style="text-align:center">
-        <a class="btn" style="font-size:1.1rem;padding:16px 26px" href="https://github.com/jobi1221/power-dashboard-releases/issues/new?title=Notify%20me%20when%20Power%20Dashboard%20is%20available&amp;body=Which%20controllers%20do%20you%20work%20on%3F%0A">Get notified at launch</a>
-        <p class="dim" style="font-size:.88rem;margin-top:12px">Opens a short form on GitHub (free account needed). You'll get a reply there, with an email from GitHub, when it's out.</p>
+        <a class="btn" style="font-size:1.1rem;padding:16px 26px" href="mailto:hello@powerdashboard.app?subject=Notify%20me%20when%20Power%20Dashboard%20is%20available&amp;body=Which%20controllers%20do%20you%20work%20on%3F%0A">Email me at launch</a>
+        <p class="dim" style="font-size:.88rem;margin-top:12px">Opens an email to hello@powerdashboard.app. Tell us which controllers you work on, and we'll email you when it's out. We use your address only for that.</p>
+        <p class="dim" style="font-size:.88rem;margin-top:6px">Prefer GitHub? <a href="https://github.com/jobi1221/power-dashboard-releases/issues/new?title=Notify%20me%20when%20Power%20Dashboard%20is%20available&amp;body=Which%20controllers%20do%20you%20work%20on%3F%0A">Ask there instead</a>.</p>
       </div>
     </div>
   </div>
@@ -382,13 +394,15 @@
     <details><summary>Can it start or stop the generator?</summary>
       <p>Start, stop, tests and settings changes are locked behind the master code. Without it, the app only reads, apart from fault and horn reset.</p></details>
     <details><summary>Does it send my data anywhere?</summary>
-      <p>No. Settings, logs, snapshots and reports stay on your computer. The app only goes online to check for its own updates.</p></details>
+      <p>Not unless you ask it to. Settings, logs, snapshots and reports stay on your computer, and the app only goes online to check for its own updates. Remote monitoring, when it arrives, will be off until you turn it on, and it will send only a view-only summary of the readings to your monitoring account. See the <a href="/privacy">privacy policy</a>.</p></details>
+    <details><summary>How much will it cost?</summary>
+      <p>Pricing will be announced at launch. Use <a href="#notify">Get notified</a> and you'll hear first.</p></details>
     <details><summary>Can I use it alongside SiteTech?</summary>
       <p>Yes. Press Disconnect in Power Dashboard to free the USB port or gateway, use SiteTech, then reconnect.</p></details>
     <details><summary>Is it made by Kohler or Rehlko?</summary>
       <p>No. Power Dashboard is an independent app. It isn't made, endorsed or supported by Kohler, Rehlko or any equipment maker.</p></details>
     <details><summary>Found a problem or have an idea?</summary>
-      <p>Please <a href="https://github.com/jobi1221/power-dashboard-releases/issues/new">report it here</a>. Say which controller you were connected to and the app version you're on.</p></details>
+      <p>Email <a href="mailto:hello@powerdashboard.app">hello@powerdashboard.app</a> or <a href="https://github.com/jobi1221/power-dashboard-releases/issues/new">report it on GitHub</a>. Say which controller you were connected to and the app version you're on.</p></details>
   </div>
 </section>
 </main>
@@ -400,7 +414,7 @@
 </style>
 <footer>
   <div class="wrap">
-    <div>© 2026 Jobi Meek. All rights reserved.<br><a href="https://github.com/jobi1221/power-dashboard-releases/issues/new">Report a problem</a></div>
+    <div>© 2026 Jobi Meek. All rights reserved.<br><a href="mailto:hello@powerdashboard.app">hello@powerdashboard.app</a> · <a href="/privacy">Privacy</a> · <a href="https://github.com/jobi1221/power-dashboard-releases/issues/new">Report a problem</a></div>
     <p>Kohler, Rehlko, Decision-Maker and other product names are trademarks of their respective owners and are used only to identify compatible equipment. Power Dashboard is not made, endorsed or supported by them. Readings are for information; confirm critical values at the equipment and follow the manufacturer's instructions and site procedures.</p>
   </div>
 </footer>
