@@ -85,6 +85,7 @@
       <a href="#screens">See it work</a>
       <a href="#features">Features</a>
       <a href="#monitoring">Monitoring</a>
+      <a href="#remote">Remote</a>
       <a href="#controllers">Controllers</a>
       <a href="#faq">FAQ</a>
       <a class="btn sm" href="#notify">Get notified</a>
@@ -196,11 +197,12 @@
         <p>Know how your generators and transfer switches are doing without waiting for the next service call. Your service tech sets it up.</p>
         <ul>
           <li>Every site and unit in one list, from your phone or office</li>
-          <li>Alerts when a unit goes into warning or shutdown</li>
-          <li>Readings, alarms and recent events, live</li>
+          <li>Alerts when a unit goes into warning, shutdown or stops reporting</li>
+          <li>Live readings, alarms in plain words, outage history and monthly reports</li>
+          <li>A Request service button that goes straight to your service company</li>
           <li>View only: nobody can start, stop or change anything from the web</li>
         </ul>
-        <a class="more" href="#monitoring">How monitoring works →</a>
+        <a class="more" href="#remote">See remote monitoring running →</a>
       </div>
     </div>
   </div>
@@ -213,7 +215,7 @@
       <h2>Watch it work</h2>
       <p class="dim">The real app, recorded running. Pick a screen.</p>
     </div>
-    <div class="tabs" role="tablist" aria-label="Screens">
+    <div class="tabs" role="tablist" aria-label="Screens" data-viewer="app">
       <button role="tab" aria-selected="true" data-i="0">Dashboard</button>
       <button role="tab" aria-selected="false" data-i="1">Whole site</button>
       <button role="tab" aria-selected="false" data-i="2">On your phone</button>
@@ -309,16 +311,99 @@
       <div class="card soon">
         <span class="badge soon">Coming soon</span>
         <h3>Remote monitoring</h3>
-        <p>See your units from the office or the truck, not just on site. We're building it now. Features may change before release.</p>
+        <p>See your units from the office or the truck, not just on site. A small LTE router at each site sends the readings in, and the screens look just like the app.</p>
         <ul>
-          <li>Live readings and alarms from anywhere</li>
-          <li>Every site and unit in one list, with status at a glance</li>
-          <li>Alerts when a unit goes into warning or shutdown</li>
+          <li>Live readings, gauges and alarms in plain words, from anywhere</li>
+          <li>Every customer site in one list, with status at a glance</li>
+          <li>Alerts, outage history, trends and monthly reports</li>
         </ul>
+        <a class="more" href="#remote" style="display:inline-block;margin-top:16px;font-weight:600;text-decoration:none">See remote monitoring running →</a>
       </div>
     </div>
     <div class="flow" aria-hidden="true">
       <span>Controller</span><b>→</b><span>Power Dashboard</span><b>→</b><span>Phone on site</span><b>→</b><span>Anywhere (coming soon)</span>
+    </div>
+  </div>
+</section>
+
+<style>
+  #remote .viewer{margin-top:0}
+  .rm-flow{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:44px 0 10px}
+  @media (max-width:820px){.rm-flow{grid-template-columns:1fr 1fr}}
+  .rm-flow div{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px;position:relative}
+  .rm-flow b{display:block;color:var(--amber);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px}
+  .rm-flow p{margin:0;color:var(--dim);font-size:.93rem}
+  .rm-two{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:34px}
+  @media (max-width:820px){.rm-two{grid-template-columns:1fr}}
+  .rm-two .card h3{font-size:1.25rem}
+  .rm-two ul{list-style:none;padding:0;margin:14px 0 0}
+  .rm-two li{position:relative;padding-left:24px;margin:9px 0;color:#c9d3e0;font-size:.96rem}
+  .rm-two li:before{content:"";position:absolute;left:2px;top:.55em;width:9px;height:9px;border-radius:50%;border:2px solid var(--amber)}
+  #remote .grid{margin-top:34px}
+</style>
+<section id="remote" style="padding-top:30px">
+  <div class="wrap">
+    <div class="center">
+      <span class="badge soon">Coming soon</span>
+      <h2 style="margin-top:16px">Remote monitoring, running</h2>
+      <p class="dim">This is the real remote monitoring site, recorded on demo data. Your service company watches every customer's generators and transfer switches, and each customer sees only their own, on screens that look just like Power Dashboard.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Remote monitoring screens" data-viewer="rm">
+      <button role="tab" aria-selected="true" data-i="0">Live unit</button>
+      <button role="tab" aria-selected="false" data-i="1">All sites</button>
+      <button role="tab" aria-selected="false" data-i="2">Outages &amp; upkeep</button>
+      <button role="tab" aria-selected="false" data-i="3">Monthly report</button>
+      <button role="tab" aria-selected="false" data-i="4">Customer's phone</button>
+    </div>
+    <div class="viewer" id="rm-viewer">
+      <video id="rm-clip" class="demo" muted loop playsinline preload="none" hidden></video>
+      <img id="rm-shot" src="img/remote-live.webp" width="1440" height="900" alt="" loading="lazy">
+      <button class="pp" id="rm-pp" type="button" hidden aria-label="Pause">❚❚</button>
+    </div>
+    <p class="cap" id="rm-cap"></p>
+    <p class="fine">Recorded from the remote monitoring site with made-up demo sites. The moving clip is sped up. Features may change before release.</p>
+
+    <div class="rm-flow">
+      <div><b>1 · At the unit</b><p>A Teltonika RUT956 LTE router reads the controller over RS-485 or Modbus TCP.</p></div>
+      <div><b>2 · Over LTE</b><p>It checks in about once a minute with a view-only summary. No site Wi-Fi or network needed.</p></div>
+      <div><b>3 · Watched for you</b><p>Alarms, outages and lost comms are spotted the moment they happen.</p></div>
+      <div><b>4 · Anywhere</b><p>Open it on a laptop or phone browser. Nothing to install.</p></div>
+    </div>
+
+    <div class="rm-two">
+      <div class="card">
+        <h3>For the service company</h3>
+        <p>One login sees every customer and site. Techs get the same view.</p>
+        <ul>
+          <li>Every site in one list, plus a map, with alarms and lost comms on top</li>
+          <li>Who's on call: alerts go to this week's tech, not the whole team</li>
+          <li>Service mode pauses alerts while you work, then turns itself off</li>
+          <li>Maintenance reminders by run hours, date, or whichever comes first</li>
+          <li>Remote snapshot of a unit without driving out</li>
+          <li>Add customers and invite them; two-step login for company accounts</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>For facility managers and owners</h3>
+        <p>Set up by their service company. They see their own sites and nothing else.</p>
+        <ul>
+          <li>Live readings and gauges that look just like the app</li>
+          <li>Alarms explained in plain words, like "Not in Auto. Won't start on an outage."</li>
+          <li>Outage history: when power went out, how fast the generator started and carried the load</li>
+          <li>Monthly report to print or save as a PDF</li>
+          <li>A Request service button that goes straight to their service company</li>
+          <li>View only: nobody can start, stop or change anything from the web</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div>
+        <h3>60-day trends</h3><p>Battery, fuel, coolant and load over the last 60 days, so a slow battery or a fuel drop shows up before it's a problem.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg></div>
+        <h3>Alerts that matter</h3><p>New alarms, cleared alarms, lost comms and back-in-contact. Email first, then text, then phone notifications.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h7"/><circle cx="18" cy="16" r="3"/></svg></div>
+        <h3>Event log</h3><p>Exercises, outages, transfers and alarms in order, with the time each one happened.</p></div>
     </div>
   </div>
 </section>
@@ -438,7 +523,7 @@
     <details><summary>Does it send my data anywhere?</summary>
       <p>Not unless you ask it to. Settings, logs, snapshots and reports stay on your computer, and the app only goes online to check for its own updates. Remote monitoring, when it arrives, will be off until you turn it on, and it will send only a view-only summary of the readings to your monitoring account. See the <a href="/privacy">privacy policy</a>.</p></details>
     <details><summary>I manage a building, not a generator. Is this for me?</summary>
-      <p>Yes, soon. Remote monitoring will let facility managers and owners watch their generators and transfer switches from anywhere, set up by their service tech. It's view only, so nothing can be started, stopped or changed from the web. Use <a href="#notify">Get notified</a> and mention you're a facility manager.</p></details>
+      <p>Yes, soon. Remote monitoring will let facility managers and owners watch their generators and transfer switches from anywhere, set up by their service company with a small LTE router at the site. You'll see live readings, alarms in plain words, outage history and a monthly report. It's view only, so nothing can be started, stopped or changed from the web. Use <a href="#notify">Get notified</a> and mention you're a facility manager.</p></details>
     
 <details><summary>How much will it cost?</summary>
       <p>Pricing will be announced at launch. Use <a href="#notify">Get notified</a> and you'll hear first.</p></details>
@@ -500,39 +585,62 @@
         alt: "Connection page with controller choice, connection type and site devices",
         cap: "Connection: choose the controller and how you're connected, then add every unit on the site." }
     ];
-    var img = document.getElementById("shot"), clip = document.getElementById("clip"), pp = document.getElementById("pp");
-    var cap = document.getElementById("cap"), viewer = document.getElementById("viewer");
-    var tabs = document.querySelectorAll(".tabs button");
-    function show(i) {
-      var s = shots[i], moving = !!s.clip && !still;
-      img.src = s.src; img.width = s.w; img.height = s.h; img.alt = s.alt;
-      img.hidden = moving; clip.hidden = !moving; pp.hidden = !moving;
-      clip.pause(); clip.removeAttribute("src"); delete clip.dataset.paused;
-      pp.textContent = "❚❚"; pp.setAttribute("aria-label", "Pause");
-      if (moving) {
-        clip.poster = s.src; clip.width = s.w; clip.height = s.h; clip.setAttribute("aria-label", s.alt);
-        clip.dataset.src = s.clip; clip.load();
-        var r = viewer.getBoundingClientRect();
-        if (r.top < innerHeight && r.bottom > 0) start(clip);
-      }
-      cap.textContent = s.cap;
-      viewer.classList.toggle("phone", s.phone);
-      tabs.forEach(function (t, j) { t.setAttribute("aria-selected", j === i ? "true" : "false"); });
-    }
-    pp.addEventListener("click", function () {
-      if (clip.paused) { delete clip.dataset.paused; start(clip); pp.textContent = "❚❚"; pp.setAttribute("aria-label", "Pause"); }
-      else { clip.dataset.paused = "1"; clip.pause(); pp.textContent = "▶"; pp.setAttribute("aria-label", "Play"); }
-    });
-    tabs.forEach(function (t, i) {
-      t.addEventListener("click", function () { show(i); });
-      t.addEventListener("keydown", function (e) {
-        if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
-          var n = (i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length;
-          tabs[n].focus(); show(n);
+    // Each viewer: tabs switch between moving clips and stills.
+    function viewer(pre, tabsSel, shots, first) {
+      var img = document.getElementById(pre + "shot"), clip = document.getElementById(pre + "clip"), pp = document.getElementById(pre + "pp");
+      var cap = document.getElementById(pre + "cap"), box = document.getElementById(pre + "viewer");
+      var tabs = document.querySelectorAll(tabsSel + " button");
+      function show(i) {
+        var s = shots[i], moving = !!s.clip && !still;
+        img.src = s.src; img.width = s.w; img.height = s.h; img.alt = s.alt;
+        img.hidden = moving; clip.hidden = !moving; pp.hidden = !moving;
+        clip.pause(); clip.removeAttribute("src"); delete clip.dataset.paused;
+        pp.textContent = "❚❚"; pp.setAttribute("aria-label", "Pause");
+        if (moving) {
+          clip.poster = s.src; clip.width = s.w; clip.height = s.h; clip.setAttribute("aria-label", s.alt);
+          clip.dataset.src = s.clip; clip.load();
+          var r = box.getBoundingClientRect();
+          if (r.top < innerHeight && r.bottom > 0) start(clip);
         }
+        cap.textContent = s.cap;
+        box.classList.toggle("phone", s.phone);
+        tabs.forEach(function (t, j) { t.setAttribute("aria-selected", j === i ? "true" : "false"); });
+      }
+      pp.addEventListener("click", function () {
+        if (clip.paused) { delete clip.dataset.paused; start(clip); pp.textContent = "❚❚"; pp.setAttribute("aria-label", "Pause"); }
+        else { clip.dataset.paused = "1"; clip.pause(); pp.textContent = "▶"; pp.setAttribute("aria-label", "Play"); }
       });
-    });
-    show(window.matchMedia && window.matchMedia("(max-width:700px)").matches ? 2 : 0);   // phones start on the phone clip
+      tabs.forEach(function (t, i) {
+        t.addEventListener("click", function () { show(i); });
+        t.addEventListener("keydown", function (e) {
+          if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+            var n = (i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length;
+            tabs[n].focus(); show(n);
+          }
+        });
+      });
+      show(first);
+    }
+    var narrow = window.matchMedia && window.matchMedia("(max-width:700px)").matches;
+    viewer("", '[data-viewer="app"]', shots, narrow ? 2 : 0);   // phones start on the phone clip
+
+    viewer("rm-", '[data-viewer="rm"]', [
+      { clip: "img/remote.mp4", src: "img/remote-live.webp", w: 1440, h: 900, phone: false,
+        alt: "Remote monitoring unit page as utility power is lost: the generator starts, comes up to speed and takes the load",
+        cap: "Live unit: the power goes out at a hospital and you watch the generator start, come up to speed and take the load, from wherever you are." },
+      { src: "img/remote-sites.webp", w: 1440, h: 680, phone: false,
+        alt: "Remote monitoring Sites page with every customer's units, counts by status and a generator in warning",
+        cap: "All sites: every customer's generators and transfer switches with status at a glance. Problems sort to the top, with the reason in plain words." },
+      { src: "img/remote-history.webp", w: 1440, h: 880, phone: false,
+        alt: "Outage history, event log, maintenance due, service mode and LTE connection details for a unit",
+        cap: "Outages & upkeep: every outage with how fast the generator started and transferred, the event log, maintenance due, service mode and the LTE connection." },
+      { src: "img/remote-report.webp", w: 1440, h: 900, phone: false,
+        alt: "Monthly report with outages, generator runs, exercises, run hours and alarms per unit",
+        cap: "Monthly report: outages, runs, exercises and alarms for every unit, ready to print or save as a PDF for the customer." },
+      { src: "img/remote-phone.webp", w: 700, h: 1517, phone: true,
+        alt: "A facility manager's phone showing only their own sites, with one generator in warning",
+        cap: "Customer's phone: a facility manager sees only their own sites, with any problem spelled out in plain words." }
+    ], narrow ? 4 : 0);   // phones start on the customer phone view
 
     // Highlights count up once, and cards ease in as you scroll.
     if (!still && seen) {
